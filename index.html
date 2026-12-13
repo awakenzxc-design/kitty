@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Милый Котик — Счетчик Любви</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифтов Nunito и Caveat для рукописной открытки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Базовые настройки шрифтов и уютного фона */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe4e6 50%, #ffedd5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .handwriting {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Мягкие тени в стиле пастельного UI */
+        .soft-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px -15px rgba(244, 63, 94, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Анимации котика */
+        @keyframes breathe {
+            0%, 100% { transform: scaleY(1) translateY(0); }
+            50% { transform: scaleY(1.025) translateY(-2px); }
+        }
+        .cat-idle {
+            animation: breathe 3s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        /* Поглаживание: радостное покачивание */
+        @keyframes happyBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            25% { transform: translateY(-6px) scale(1.03, 0.98); }
+            50% { transform: translateY(0) scale(0.98, 1.02); }
+            75% { transform: translateY(-4px) scale(1.02, 0.99); }
+        }
+        .cat-pet {
+            animation: happyBounce 0.6s ease-in-out 2;
+            transform-origin: bottom center;
+        }
+
+        /* Поцелуй: 2 полных оборота вокруг своей оси (720 градусов) */
+        @keyframes spinTwice {
+            0% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(144deg) scale(1.1); }
+            50% { transform: rotate(360deg) scale(1.15); }
+            80% { transform: rotate(576deg) scale(1.1); }
+            100% { transform: rotate(720deg) scale(1); }
+        }
+        .cat-spin {
+            animation: spinTwice 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform-origin: center center;
+        }
+
+        /* Удар: вздрагивание */
+        @keyframes hurtShake {
+            0%, 100% { transform: translateX(0) scale(1); }
+            15% { transform: translateX(-12px) rotate(-5deg) scale(0.95); }
+            30% { transform: translateX(10px) rotate(4deg) scale(0.95); }
+            45% { transform: translateX(-8px) rotate(-3deg); }
+            60% { transform: translateX(6px) rotate(2deg); }
+            75% { transform: translateX(-4px); }
+        }
+        .cat-hurt {
+            animation: hurtShake 0.6s ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        /* Уход котика при обиде */
+        @keyframes walkAway {
+            0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+            20% { transform: translateX(-15px) rotate(-5deg); opacity: 1; }
+            40% { transform: translateX(40px) rotate(6deg); opacity: 1; }
+            60% { transform: translateX(110px) rotate(-6deg); opacity: 0.9; }
+            80% { transform: translateX(200px) rotate(6deg); opacity: 0.5; }
+            100% { transform: translateX(320px) rotate(0deg); opacity: 0; }
+        }
+        .cat-leave {
+            animation: walkAway 1.8s ease-in forwards;
+        }
+
+        /* Анимация хвостика */
+        #cat-tail {
+            transform-origin: 135px 175px;
+            transition: transform 0.4s ease;
+        }
+        @keyframes tailIdle {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(8deg); }
+        }
+        .tail-idle {
+            animation: tailIdle 2.5s ease-in-out infinite;
+        }
+        @keyframes tailWagFast {
+            0%, 100% { transform: rotate(-18deg); }
+            50% { transform: rotate(22deg); }
+        }
+        .tail-happy {
+            animation: tailWagFast 0.35s ease-in-out infinite;
+        }
+        .tail-sad {
+            transform: rotate(-28deg) translateY(6px);
+        }
+
+        /* Анимация слез */
+        @keyframes tearDrop {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            20% { transform: translateY(3px) scale(1); opacity: 0.95; }
+            85% { transform: translateY(28px) scale(0.9); opacity: 0.8; }
+            100% { transform: translateY(38px) scale(0.4); opacity: 0; }
+        }
+        .tear-anim-1 {
+            animation: tearDrop 1.2s ease-in infinite;
+        }
+        .tear-anim-2 {
+            animation: tearDrop 1.2s ease-in 0.5s infinite;
+        }
+
+        /* Всплывающие частицы (сердечки, мур-мур) */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.6) rotate(var(--rot, 0deg)); opacity: 0; }
+            20% { opacity: 1; transform: translateY(-15px) scale(1.1) rotate(var(--rot, 0deg)); }
+            100% { transform: translateY(-95px) scale(0.9) rotate(var(--rot, 0deg)); opacity: 0; }
+        }
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 1.4s ease-out forwards;
+            z-index: 30;
+        }
+
+        /* Пульсация открытки в лапках */
+        @keyframes envelopePulse {
+            0%, 100% { transform: scale(1) rotate(-4deg); }
+            50% { transform: scale(1.12) rotate(4deg); }
+        }
+        .envelope-ready {
+            animation: envelopePulse 1.3s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        /* Анимация появления письма */
+        @keyframes letterOpen {
+            0% { transform: scale(0.3) translateY(40px) rotate(-6deg); opacity: 0; }
+            70% { transform: scale(1.03) translateY(-4px) rotate(1deg); opacity: 1; }
+            100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+        }
+        .letter-reveal {
+            animation: letterOpen 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Кнопки действий */
+        .action-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+        }
+        .action-btn:active:not(:disabled) {
+            transform: translateY(2px) scale(0.95);
+        }
+        .action-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(0.4);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Главный контейнер приложения -->
+    <main class="soft-card w-full max-w-md rounded-3xl p-5 sm:p-7 relative overflow-hidden flex flex-col items-center">
+        
+        <!-- Верхняя панель: заголовок и кнопка звука -->
+        <header class="w-full flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🐾</span>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-rose-900 tracking-tight">Мой Котик</h1>
+            </div>
+            
+            <!-- Кнопка переключения звука -->
+            <button id="sound-toggle" aria-label="Включить или выключить звук" 
+                class="p-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors shadow-sm border border-rose-100 flex items-center gap-1.5 text-sm font-bold">
+                <span id="sound-icon" class="text-lg">🔊</span>
+                <span id="sound-label" class="hidden sm:inline">Звук вкл</span>
+            </button>
+        </header>
+
+        <!-- Блок Счетчика Любви -->
+        <section class="w-full bg-rose-50/80 rounded-2xl p-3.5 sm:p-4 border border-rose-100 mb-4">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-bold text-rose-800 flex items-center gap-1.5">
+                    <span>💖</span> Шкала любви
+                </span>
+                <span id="love-counter-text" class="text-sm font-extrabold text-rose-600 bg-white px-2.5 py-0.5 rounded-full shadow-sm">
+                    3 / 10
+                </span>
+            </div>
+            
+            <!-- Визуальная прогресс-шкала -->
+            <div class="w-full h-4 bg-rose-200/60 rounded-full overflow-hidden p-0.5 shadow-inner">
+                <div id="love-progress-bar" 
+                     class="h-full bg-gradient-to-r from-pink-400 via-rose-500 to-red-500 rounded-full transition-all duration-500 ease-out"
+                     style="width: 30%;">
+                </div>
+            </div>
+
+            <!-- Ряд из 10 мини-сердечек для наглядности -->
+            <div id="hearts-row" class="flex justify-between items-center mt-2.5 px-1 text-xs sm:text-sm select-none">
+                <!-- Генерируется через JS -->
+            </div>
+        </section>
+
+        <!-- Облачко статуса / реплики котика -->
+        <div class="h-9 flex items-center justify-center mb-1">
+            <div id="cat-status-bubble" class="px-4 py-1 rounded-full bg-amber-100/90 text-amber-900 text-sm font-bold shadow-sm transition-all duration-300">
+                Мяу! Погладь меня 🐱
+            </div>
+        </div>
+
+        <!-- Сцена с котиком -->
+        <div id="stage-container" class="relative w-full h-64 sm:h-72 flex items-center justify-center my-1">
+            
+            <!-- Слой для всплывающих частиц (сердечки, мур-мур) -->
+            <div id="particles-layer" class="absolute inset-0 pointer-events-none overflow-visible z-20"></div>
+
+            <!-- Векторный SVG Котик -->
+            <div id="cat-wrapper" class="cat-idle relative z-10 w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                <svg id="cat-svg" viewBox="0 0 220 220" class="w-full h-full drop-shadow-md overflow-visible">
+                    <defs>
+                        <!-- Градиент шерстки -->
+                        <linearGradient id="furGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fffaf5"/>
+                            <stop offset="100%" stop-color="#fce7d2"/>
+                        </linearGradient>
+                        <!-- Градиент пятнышек -->
+                        <linearGradient id="patchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f59e0b"/>
+                            <stop offset="100%" stop-color="#d97706"/>
+                        </linearGradient>
+                        <!-- Румянец -->
+                        <radialGradient id="blushGrad">
+                            <stop offset="0%" stop-color="#fb7185" stop-opacity="0.7"/>
+                            <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Мягкая тень под котиком -->
+                    <ellipse cx="110" cy="198" rx="58" ry="11" fill="#e2c6b8" opacity="0.55"/>
+
+                    <!-- Хвостик -->
+                    <path id="cat-tail" class="tail-idle"
+                          d="M 135 175 Q 178 168 182 132 Q 185 108 168 106 Q 155 105 158 122 Q 160 145 130 162" 
+                          fill="none" stroke="#e5b893" stroke-width="14" stroke-linecap="round"/>
+
+                    <!-- Тело котика -->
+                    <path d="M 68 188 C 62 145, 76 115, 110 115 C 144 115, 158 145, 152 188 C 150 196, 70 196, 68 188 Z" 
+                          fill="url(#furGrad)" stroke="#d6b49c" stroke-width="2.5"/>
+                    
+                    <!-- Рыжее пятнышко на боку -->
+                    <path d="M 134 134 C 148 142, 153 160, 148 175 C 138 170, 130 152, 134 134 Z" 
+                          fill="url(#patchGrad)" opacity="0.85"/>
+
+                    <!-- Грудка (пушистый мех) -->
+                    <path d="M 96 125 Q 110 135 124 125 Q 118 144 110 147 Q 102 144 96 125 Z" fill="#ffffff"/>
+
+                    <!-- Левое ушко -->
+                    <g id="ear-left">
+                        <path d="M 62 78 L 52 34 L 92 56 Z" fill="url(#furGrad)" stroke="#d6b49c" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M 64 72 L 58 43 L 84 58 Z" fill="#fda4af"/>
+                    </g>
+
+                    <!-- Правое ушко (с рыжим пятнышком) -->
+                    <g id="ear-right">
+                        <path d="M 158 78 L 168 34 L 128 56 Z" fill="url(#patchGrad)" stroke="#c28558" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M 156 72 L 162 43 L 136 58 Z" fill="#fda4af"/>
+                    </g>
+
+                    <!-- Голова -->
+                    <ellipse cx="110" cy="88" rx="54" ry="44" fill="url(#furGrad)" stroke="#d6b49c" stroke-width="2.5"/>
+
+                    <!-- Рыжее пятнышко на правом глазике -->
+                    <path d="M 124 46 C 148 50, 162 68, 160 90 C 146 92, 132 82, 128 66 C 126 58, 123 51, 124 46 Z" 
+                          fill="url(#patchGrad)" opacity="0.88"/>
+
+                    <!-- Полоски на лбу -->
+                    <path d="M 104 46 L 104 56 M 110 45 L 110 58 M 116 46 L 116 56" 
+                          stroke="#d97706" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+                    <!-- Румянец на щечках -->
+                    <ellipse id="blush-left" cx="76" cy="98" rx="12" ry="7" fill="url(#blushGrad)" opacity="0.65"/>
+                    <ellipse id="blush-right" cx="144" cy="98" rx="12" ry="7" fill="url(#blushGrad)" opacity="0.65"/>
+
+                    <!-- ГЛАЗА: Состояние 1 — Обычные милые (по умолчанию) -->
+                    <g id="eyes-normal">
+                        <!-- Левый глаз -->
+                        <ellipse cx="88" cy="84" rx="8.5" ry="10" fill="#292524"/>
+                        <circle cx="85" cy="80" r="3.2" fill="#ffffff"/>
+                        <circle cx="91" cy="87" r="1.5" fill="#ffffff"/>
+                        <!-- Правый глаз -->
+                        <ellipse cx="132" cy="84" rx="8.5" ry="10" fill="#292524"/>
+                        <circle cx="129" cy="80" r="3.2" fill="#ffffff"/>
+                        <circle cx="135" cy="87" r="1.5" fill="#ffffff"/>
+                    </g>
+
+                    <!-- ГЛАЗА: Состояние 2 — Счастливые прищуренные дуги (погладить/поцеловать) -->
+                    <g id="eyes-happy" class="hidden">
+                        <path d="M 78 86 Q 88 74 98 86" fill="none" stroke="#292524" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M 122 86 Q 132 74 142 86" fill="none" stroke="#292524" stroke-width="3.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- ГЛАЗА: Состояние 3 — Грустные со слезками (удар/обида) -->
+                    <g id="eyes-sad" class="hidden">
+                        <!-- Грустные бровки -->
+                        <path d="M 77 73 L 96 78" stroke="#57534e" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M 143 73 L 124 78" stroke="#57534e" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Влажные глазки -->
+                        <ellipse cx="88" cy="86" rx="8" ry="8.5" fill="#292524"/>
+                        <circle cx="85" cy="83" r="3" fill="#ffffff"/>
+                        <ellipse cx="132" cy="86" rx="8" ry="8.5" fill="#292524"/>
+                        <circle cx="129" cy="83" r="3" fill="#ffffff"/>
+                        <!-- Накопившиеся слезки в уголках глаз -->
+                        <ellipse cx="82" cy="93" rx="5" ry="2.5" fill="#60a5fa" opacity="0.85"/>
+                        <ellipse cx="138" cy="93" rx="5" ry="2.5" fill="#60a5fa" opacity="0.85"/>
+                        <!-- Капающие слезы -->
+                        <path class="tear-anim-1" d="M 79 94 C 79 94, 74 102, 79 105 C 84 102, 79 94, 79 94 Z" fill="#38bdf8"/>
+                        <path class="tear-anim-2" d="M 141 94 C 141 94, 136 102, 141 105 C 146 102, 141 94, 141 94 Z" fill="#38bdf8"/>
+                    </g>
+
+                    <!-- Носик -->
+                    <path d="M 105 94 Q 110 92 115 94 Q 113 99 110 100 Q 107 99 105 94 Z" fill="#fb7185"/>
+
+                    <!-- Ротик: Обычный / Довольный -->
+                    <g id="mouth-normal">
+                        <path d="M 110 100 L 110 104 M 101 105 Q 105.5 110 110 104 Q 114.5 110 119 105" 
+                              fill="none" stroke="#57534e" stroke-width="2.3" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Ротик: Счастливое «Мяу» -->
+                    <g id="mouth-happy" class="hidden">
+                        <path d="M 102 104 Q 110 116 118 104 Z" fill="#fb7185" stroke="#57534e" stroke-width="2"/>
+                    </g>
+
+                    <!-- Ротик: Грустный дрожащий -->
+                    <g id="mouth-sad" class="hidden">
+                        <path d="M 101 109 Q 110 101 119 109" fill="none" stroke="#57534e" stroke-width="2.3" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Усики -->
+                    <g stroke="#a8a29e" stroke-width="1.8" stroke-linecap="round">
+                        <line x1="65" y1="90" x2="42" y2="86"/>
+                        <line x1="64" y1="97" x2="40" y2="99"/>
+                        <line x1="155" y1="90" x2="178" y2="86"/>
+                        <line x1="156" y1="97" x2="180" y2="99"/>
+                    </g>
+
+                    <!-- Лапки -->
+                    <ellipse cx="88" cy="188" rx="13" ry="9" fill="#ffffff" stroke="#d6b49c" stroke-width="2.2"/>
+                    <ellipse cx="132" cy="188" rx="13" ry="9" fill="#ffffff" stroke="#d6b49c" stroke-width="2.2"/>
+
+                    <!-- СЕКРЕТНАЯ ОТКРЫТКА В ЛАПКАХ (появляется при 10/10) -->
+                    <g id="gift-envelope-group" class="hidden" transform="translate(76, 134)">
+                        <g id="gift-envelope-interactive" class="envelope-ready">
+                            <!-- Свечение вокруг открытки -->
+                            <rect x="-4" y="-4" width="76" height="54" rx="10" fill="#fda4af" opacity="0.45"/>
+                            <!-- Конверт -->
+                            <rect x="0" y="0" width="68" height="46" rx="7" fill="#fff1f2" stroke="#f43f5e" stroke-width="2.5"/>
+                            <!-- Клапан конверта -->
+                            <path d="M 2 3 L 34 26 L 66 3" fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- Красное сердечко-печать -->
+                            <path d="M 34 31 C 34 31, 25 24, 25 19 C 25 16, 28 14, 31 15 C 32.5 15.5, 34 17, 34 17 C 34 17, 35.5 15.5, 37 15 C 40 14, 43 16, 43 19 C 43 24, 34 31, 34 31 Z" 
+                                  fill="#e11d48"/>
+                            <!-- Подсказка "Нажми!" -->
+                            <g transform="translate(34, -12)">
+                                <rect x="-26" y="-10" width="52" height="18" rx="9" fill="#e11d48"/>
+                                <text x="0" y="2" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="Nunito, sans-serif">ОТКРОЙ!</text>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Экран "Котик обиделся и ушел" (появляется при счете < 0) -->
+            <div id="sad-ending-overlay" class="hidden absolute inset-0 flex flex-col items-center justify-c
